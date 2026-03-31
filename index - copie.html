@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patinaj Artistic ❄️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#f472b6;--pink-light:#fce7f3;--pink-deep:#be185d;--pink-soft:#fbcfe8;
+  --blue:#38bdf8;--blue-light:#e0f2fe;--blue-deep:#0369a1;--blue-mid:#7dd3fc;
+  --white:#ffffff;--ice:#f0f9ff;--dark:#0f172a;--muted:#64748b;
+  --glass:rgba(255,255,255,0.65);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--ice);color:var(--dark);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{width:10px;height:10px;background:var(--pink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;}
+.cur-ring{width:32px;height:32px;border:1.5px solid var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(240,249,255,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(56,189,248,.15);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;background:linear-gradient(135deg,var(--pink-deep),var(--blue-deep));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:600;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--pink),var(--blue));transition:width .3s;}
+.nav-links a:hover{color:var(--dark);}
+.nav-links a:hover::after{width:100%;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem;text-align:center;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(244,114,182,.18) 0%,transparent 60%),radial-gradient(ellipse 60% 70% at 75% 80%,rgba(56,189,248,.22) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 80% 10%,rgba(251,207,232,.4) 0%,transparent 50%),linear-gradient(160deg,#fdf2f8 0%,#f0f9ff 50%,#e0f2fe 100%);}
+.rink{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;pointer-events:none;z-index:0;}
+.rink-ring{position:absolute;border-radius:50%;border:1px solid rgba(56,189,248,.12);top:50%;left:50%;transform:translate(-50%,-50%);animation:spin linear infinite;}
+.rink-ring:nth-child(1){width:200px;height:200px;animation-duration:20s;}
+.rink-ring:nth-child(2){width:360px;height:360px;animation-duration:35s;animation-direction:reverse;}
+.rink-ring:nth-child(3){width:520px;height:520px;animation-duration:50s;}
+.rink-ring:nth-child(4){width:680px;height:680px;animation-duration:70s;animation-direction:reverse;}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+.flakes{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.flake{position:absolute;background:radial-gradient(circle,rgba(56,189,248,.6),transparent);border-radius:50%;opacity:0;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:0;}10%{opacity:1;}90%{opacity:.5;}100%{transform:translateY(100vh) rotate(360deg);opacity:0;}}
+.hero-content{position:relative;z-index:2;}
+.hero-tag{display:inline-block;padding:.35rem 1.2rem;background:linear-gradient(135deg,rgba(244,114,182,.15),rgba(56,189,248,.15));border:1px solid rgba(244,114,182,.3);border-radius:999px;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pink-deep);font-weight:500;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease .2s forwards;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7.5rem);font-weight:600;line-height:.92;margin-bottom:1.2rem;opacity:0;animation:fadeUp .9s ease .45s forwards;}
+.hero-title .line1{display:block;color:var(--dark);}
+.hero-title .line2{display:block;font-style:italic;background:linear-gradient(135deg,var(--pink),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{max-width:480px;margin:0 auto 2.5rem;font-size:1.1rem;line-height:1.75;color:var(--muted);font-weight:300;opacity:0;animation:fadeUp .9s ease .7s forwards;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease .9s forwards;}
+.btn{padding:.85rem 2.2rem;border-radius:999px;font-size:.9rem;font-weight:500;letter-spacing:.05em;text-decoration:none;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s;display:inline-block;}
+.btn-primary{background:linear-gradient(135deg,var(--pink),#c084fc);color:#fff;box-shadow:0 8px 25px rgba(244,114,182,.4);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(244,114,182,.5);}
+.btn-outline{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);color:var(--blue-deep);border:1.5px solid var(--blue-mid);}
+.btn-outline:hover{transform:translateY(-3px);background:#fff;box-shadow:0 8px 25px rgba(56,189,248,.25);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:fadeUp .8s ease 1.2s forwards;cursor:pointer;}
+.scroll-dot{width:6px;height:6px;background:var(--pink);border-radius:50%;animation:bounce 1.5s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* STATS */
+.stats-bar{background:linear-gradient(135deg,var(--pink-deep),#7c3aed,var(--blue-deep));padding:2.5rem 2rem;display:flex;justify-content:center;flex-wrap:wrap;}
+.stat-item{flex:1;min-width:140px;text-align:center;padding:1rem 2rem;border-right:1px solid rgba(255,255,255,.15);color:#fff;}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;font-style:italic;display:block;line-height:1;margin-bottom:.3rem;}
+.stat-lbl{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;opacity:.8;}
+
+/* SHARED */
+.section{padding:6rem 2rem;}
+.container{max-width:1100px;margin:0 auto;}
+.sec-label{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--pink);font-weight:500;margin-bottom:.75rem;display:block;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-bottom:1.5rem;font-weight:600;}
+.sec-title em{font-style:italic;color:var(--blue-deep);}
+
+/* CARDS */
+.cards-section{background:#fff;}
+.cards-intro{max-width:550px;margin-bottom:3.5rem;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.card{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(15,23,42,.07);transition:transform .4s cubic-bezier(.175,.885,.32,1.275),box-shadow .4s;cursor:pointer;position:relative;text-decoration:none;color:inherit;display:block;}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 50px rgba(15,23,42,.14);}
+.card-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative;overflow:hidden;}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(255,255,255,.3));}
+.card-img-1{background:linear-gradient(135deg,#fce7f3,#fbcfe8,#f9a8d4);}
+.card-img-2{background:linear-gradient(135deg,#e0f2fe,#bae6fd,#7dd3fc);}
+.card-img-3{background:linear-gradient(135deg,#fdf4ff,#f5d0fe,#e879f9);}
+.card-img-4{background:linear-gradient(135deg,#ecfeff,#a5f3fc,#22d3ee);}
+.card-img-5{background:linear-gradient(135deg,#fff1f2,#fecdd3,#fb7185);}
+.card-body{padding:1.5rem 1.5rem 1.8rem;}
+.card-tag{display:inline-block;padding:.25rem .8rem;border-radius:999px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:.75rem;}
+.tag-pink{background:var(--pink-soft);color:var(--pink-deep);}
+.tag-blue{background:var(--blue-light);color:var(--blue-deep);}
+.tag-purple{background:#fae8ff;color:#7c3aed;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;margin-bottom:.6rem;line-height:1.2;}
+.card-text{font-size:.9rem;color:var(--muted);line-height:1.65;font-weight:300;}
+.card-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.82rem;font-weight:500;color:var(--pink-deep);transition:gap .3s,color .3s;}
+.card:hover .card-link{gap:.7rem;color:var(--blue-deep);}
+.card-wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;}
+.card-wide .card-img{height:auto;min-height:240px;}
+
+/* CHAMPIONS */
+.champions-section{background:linear-gradient(160deg,#fdf2f8 0%,#f0f9ff 60%,#e0f2fe 100%);}
+.champ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.champ-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(244,114,182,.2);border-radius:20px;padding:2rem 1.5rem;text-align:center;transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer;text-decoration:none;color:inherit;display:block;}
+.champ-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(244,114,182,.2);border-color:var(--pink);}
+.champ-medal{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem;}
+.medal-gold{background:linear-gradient(135deg,#fef3c7,#fde68a);}
+.medal-silver{background:linear-gradient(135deg,#f1f5f9,#e2e8f0);}
+.medal-bronze{background:linear-gradient(135deg,#fef3c7,#fed7aa);}
+.medal-special{background:linear-gradient(135deg,var(--pink-soft),#f5d0fe);}
+.champ-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:.3rem;}
+.champ-country{font-size:.8rem;color:var(--muted);margin-bottom:.6rem;}
+.champ-score{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-deep);font-weight:500;}
+
+/* ELEMENTS */
+.elements-section{background:#fff;}
+.elem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+.elem-card{background:linear-gradient(135deg,var(--pink-light),var(--blue-light));border-radius:20px;padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:transform .3s,box-shadow .3s;cursor:pointer;text-decoration:none;color:inherit;}
+.elem-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(244,114,182,.2);}
+.elem-icon{width:56px;height:56px;border-radius:14px;flex-shrink:0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 4px 12px rgba(244,114,182,.2);}
+.elem-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;margin-bottom:.4rem;}
+.elem-desc{font-size:.88rem;color:var(--muted);line-height:1.6;font-weight:300;}
+.elem-badge{display:inline-block;margin-top:.6rem;padding:.2rem .7rem;border-radius:999px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;background:rgba(244,114,182,.12);color:var(--pink-deep);}
+
+/* QUIZ */
+.quiz-section{background:linear-gradient(135deg,var(--pink-deep) 0%,#7c3aed 50%,var(--blue-deep) 100%);padding:5rem 2rem;text-align:center;}
+.quiz-inner{max-width:640px;margin:0 auto;}
+.quiz-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);color:#fff;font-weight:600;font-style:italic;margin-bottom:.75rem;}
+.quiz-sub{color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:2.5rem;line-height:1.6;}
+.quiz-box{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:2.5rem;margin-bottom:1.5rem;}
+.quiz-question{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;font-weight:600;margin-bottom:1.5rem;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.quiz-opt{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:1rem;color:#fff;font-size:.9rem;cursor:pointer;transition:background .3s,border-color .3s,transform .2s;text-align:left;font-family:'DM Sans',sans-serif;}
+.quiz-opt:hover{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.6);transform:scale(1.02);}
+.quiz-opt.correct{background:rgba(52,211,153,.35);border-color:#34d399;}
+.quiz-opt.wrong{background:rgba(251,113,133,.35);border-color:#fb7185;}
+.quiz-feedback{font-size:1rem;color:#fff;min-height:1.5rem;margin-top:1rem;font-style:italic;opacity:.9;}
+.quiz-nav{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;}
+.quiz-btn{padding:.7rem 1.8rem;border-radius:999px;border:none;cursor:pointer;font-size:.85rem;font-weight:500;letter-spacing:.05em;transition:transform .2s,box-shadow .2s;}
+.quiz-btn-next{background:#fff;color:var(--pink-deep);}
+.quiz-btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+.quiz-score{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(255,255,255,.8);margin-top:.5rem;}
+
+/* GALLERY */
+.gallery-section{background:linear-gradient(160deg,#fdf2f8,#f0f9ff);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;}
+.gallery-item{border-radius:16px;overflow:hidden;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;cursor:pointer;text-decoration:none;color:inherit;transition:transform .4s,box-shadow .4s;}
+.gallery-item:hover{transform:scale(1.06);box-shadow:0 14px 35px rgba(244,114,182,.25);}
+.gallery-item span{position:relative;z-index:1;transition:transform .4s;}
+.gallery-item:hover span{transform:scale(1.2) rotate(10deg);}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;padding:1rem .75rem .75rem;background:linear-gradient(to top,rgba(15,23,42,.7),transparent);color:#fff;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;z-index:2;transform:translateY(100%);transition:transform .35s;}
+.gallery-item:hover .gallery-label{transform:translateY(0);}
+.gi-1{background:linear-gradient(135deg,#fce7f3,#f9a8d4);}
+.gi-2{background:linear-gradient(135deg,#e0f2fe,#7dd3fc);}
+.gi-3{background:linear-gradient(135deg,#fdf4ff,#e879f9);}
+.gi-4{background:linear-gradient(135deg,#ecfeff,#22d3ee);}
+.gi-5{background:linear-gradient(135deg,#fff1f2,#fb7185);}
+.gi-6{background:linear-gradient(135deg,#f0fdf4,#4ade80);}
+.gi-7{background:linear-gradient(135deg,#fffbeb,#fcd34d);}
+.gi-8{background:linear-gradient(135deg,#fdf2f8,#c084fc);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:4rem 2rem 2.5rem;text-align:center;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;font-weight:600;background:linear-gradient(135deg,var(--pink),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;}
+.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;list-style:none;margin:1.5rem 0;}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;transition:color .3s;}
+.footer-links a:hover{color:var(--pink);}
+.footer-copy{font-size:.8rem;color:rgba(255,255,255,.25);letter-spacing:.05em;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#fff;border-radius:24px;max-width:500px;width:100%;padding:2.5rem;transform:scale(.92) translateY(20px);transition:transform .35s cubic-bezier(.175,.885,.32,1.275);position:relative;}
+.modal-overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;width:36px;height:36px;border-radius:50%;background:var(--pink-light);border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.modal-close:hover{background:var(--pink-soft);}
+.modal-icon{font-size:3.5rem;text-align:center;margin-bottom:1rem;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;margin-bottom:.75rem;}
+.modal-text{font-size:.95rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.modal-tag{display:inline-block;margin-top:1rem;padding:.3rem .9rem;border-radius:999px;background:var(--pink-light);color:var(--pink-deep);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;}
+
+@media(max-width:900px){
+  .cards-grid{grid-template-columns:1fr 1fr;}
+  .card-wide{grid-column:span 2;grid-template-columns:1fr;}
+  .card-wide .card-img{height:180px;}
+  .champ-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .cards-grid{grid-template-columns:1fr;}
+  .card-wide{grid-column:span 1;grid-template-columns:1fr;}
+  .elem-grid{grid-template-columns:1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .stats-bar{flex-direction:column;}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.15);}
+  .stat-item:last-child{border-bottom:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-text" id="modalText"></div>
+    <span class="modal-tag" id="modalTag"></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">✦ Patinaj Artistic</div>
+  <ul class="nav-links">
+    <li><a href="#discipline">Discipline</a></li>
+    <li><a href="#campioni">Campioni</a></li>
+    <li><a href="#elemente">Elemente</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="rink">
+    <div class="rink-ring"></div><div class="rink-ring"></div>
+    <div class="rink-ring"></div><div class="rink-ring"></div>
+  </div>
+  <div class="flakes" id="flakes"></div>
+  <div class="hero-content">
+    <div class="hero-tag">⛸️ Sportul Eleganței pe Gheată</div>
+    <h1 class="hero-title">
+      <span class="line1">Arta pe</span>
+      <span class="line2">Gheață</span>
+    </h1>
+    <p class="hero-desc">Patinajul artistic îmbină grația baletului cu acrobația sportivă — un dans pe lame de oțel care îți taie respirația.</p>
+    <div class="hero-btns">
+      <a href="#discipline" class="btn btn-primary">Descoperă sportul</a>
+      <a href="#quiz" class="btn btn-outline">Testează-ți cunoștințele</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar" id="stats">
+  <div class="stat-item"><span class="stat-num">1908</span><span class="stat-lbl">An olimpic debut</span></div>
+  <div class="stat-item"><span class="stat-num">4</span><span class="stat-lbl">Discipline principale</span></div>
+  <div class="stat-item"><span class="stat-num">6</span><span class="stat-lbl">Salturi de bază</span></div>
+  <div class="stat-item"><span class="stat-num">320+</span><span class="stat-lbl">Puncte record mondial</span></div>
+  <div class="stat-item"><span class="stat-num">50+</span><span class="stat-lbl">Țări participante</span></div>
+</div>
+
+<!-- DISCIPLINE CARDS -->
+<section class="section cards-section" id="discipline">
+  <div class="container">
+    <div class="cards-intro reveal">
+      <span class="sec-label">Discipline</span>
+      <h2 class="sec-title">Formele <em>patinajului</em> artistic</h2>
+      <p style="color:var(--muted);font-size:1rem;line-height:1.7;font-weight:300;">Fiecare disciplină are farmecul ei unic — apasă pe un cartonaș pentru a descoperi mai mult!</p>
+    </div>
+    <div class="cards-grid">
+      <a class="card card-wide reveal" href="#" onclick="openModal('🏆','Patinaj Individual','Cea mai populară disciplină, în care un singur patinator execută un program scurt și un program liber pe muzică. Combină salturi tehnice, piruete și secvențe de pași. Cei mai faimoși campioni includ Yuzuru Hanyu, Evgeni Plushenko și Alina Zagitova.','Individual'); return false;">
+        <div class="card-img card-img-1">🏆</div>
+        <div class="card-body">
+          <span class="card-tag tag-pink">Cea mai populară</span>
+          <div class="card-title">Patinaj Individual</div>
+          <p class="card-text">Un singur patinator, o coregrafie memorabilă. Programul scurt (2'40") și programul liber (4'30") testează tehnica și expresivitatea la maximum.</p>
+          <span class="card-link">Apasă pentru mai mult →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="#" onclick="openModal('💑','Patinaj în Perechi','Două persoane patinează simultan, executând elemente comune: lifturi (aruncarea partenerei în aer), piruete sincronizate, aruncări și spirale side-by-side. Necesită chimie și sincronizare perfectă.','Perechi'); return false;" style="transition-delay:.1s">
+        <div class="card-img card-img-2">💑</div>
+        <div class="card-body">
+          <span class="card-tag tag-blue">Spectaculos</span>
+          <div class="card-title">Patinaj în Perechi</div>
+          <p class="card-text">Doi patinatori formează un tandem perfect, cu lifturi spectaculoase și piruete sincronizate ce par a desfia gravitația.</p>
+          <span class="card-link">Descoperă →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="#" onclick="openModal('💃','Dans pe Gheată','Inspirat din dansul de salon, această disciplină se focusează pe muzicalitate, grație și interpretare. Nu sunt permise salturile înalte — totul este despre eleganță și conexiunea cu muzica.','Dans'); return false;" style="transition-delay:.2s">
+        <div class="card-img card-img-3">💃</div>
+        <div class="card-body">
+          <span class="card-tag tag-purple">Artistic</span>
+          <div class="card-title">Dans pe Gheată</div>
+          <p class="card-text">Eleganța dansului de salon transpusă pe patinoar. Accentul cade pe interpretare, muzicalitate și armonia dintre parteneri.</p>
+          <span class="card-link">Explorează →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="#" onclick="openModal('👥','Patinaj Sincron','16–20 patinatori formează formații geometrice perfecte pe gheață, executând mișcări simultane cu precizie. O disciplină relativ nouă, fascinantă prin complexitatea coregrafică.','Sincron'); return false;" style="transition-delay:.1s">
+        <div class="card-img card-img-4">👥</div>
+        <div class="card-body">
+          <span class="card-tag tag-blue">Echipă</span>
+          <div class="card-title">Patinaj Sincron</div>
+          <p class="card-text">Până la 20 de patinatori formează formații geometrice perfecte, mișcându-se ca un singur organism pe gheața sclipitoare.</p>
+          <span class="card-link">Descoperă →</span>
+        </div>
+      </a>
+      <a class="card reveal" href="#" onclick="openModal('⭐','Show pe Gheată','Spectacolele de gală reunesc cei mai buni patinatori din lume pentru programe libere, fără regulile stricte ale competiției. Holiday on Ice, Stars on Ice — momente magice pentru public!','Gală'); return false;" style="transition-delay:.2s">
+        <div class="card-img card-img-5">⭐</div>
+        <div class="card-body">
+          <span class="card-tag tag-pink">Divertisment</span>
+          <div class="card-title">Show pe Gheață</div>
+          <p class="card-text">Gale și spectacole unde campionii se exprimă liber, fără regulile stricte ale competiției — pură magie pe gheață.</p>
+          <span class="card-link">Vezi mai mult →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CHAMPIONS -->
+<section class="section champions-section" id="campioni">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="sec-label">Legendele sportului</span>
+      <h2 class="sec-title">Marii <em>campioni</em></h2>
+    </div>
+    <div class="champ-grid">
+      <a class="champ-card reveal" href="#" onclick="openModal('🥇','Yuzuru Hanyu','Japonezul Yuzuru Hanyu este considerat cel mai mare patinator din istoria modernă. A câștigat două medalii de aur olimpice (Soci 2014, PyeongChang 2018) și a stabilit multiple recorduri mondiale. Celebru pentru saltul Quad Axel și pentru coregrafia sa poetică.','Japonia 🇯🇵'); return false;">
+        <div class="champ-medal medal-gold">🥇</div>
+        <div class="champ-name">Yuzuru Hanyu</div>
+        <div class="champ-country">Japonia 🇯🇵</div>
+        <div class="champ-score">2× Campion Olimpic</div>
+      </a>
+      <a class="champ-card reveal" href="#" onclick="openModal('⛸️','Alina Zagitova','Rusoaică cu debut senzațional la Olimpiadele din PyeongChang 2018 la doar 15 ani. A câștigat aurul olimpic cu un program tehnic impecabil, toate salturile plasate în a doua jumătate a programului liber pentru bonus de punctaj.','Rusia 🇷🇺'); return false;" style="transition-delay:.1s">
+        <div class="champ-medal medal-silver">⛸️</div>
+        <div class="champ-name">Alina Zagitova</div>
+        <div class="champ-country">Rusia 🇷🇺</div>
+        <div class="champ-score">Campioană Olimpică 2018</div>
+      </a>
+      <a class="champ-card reveal" href="#" onclick="openModal('🌟','Nathan Chen','Americanul Nathan Chen a dominat patinajul masculin cu seria sa de cvadruplu-salturi. Campion mondial 2018–2022 și medaliat cu aur la Beijing 2022, este cel mai tehnic patinator al generației sale.','SUA 🇺🇸'); return false;" style="transition-delay:.2s">
+        <div class="champ-medal medal-bronze">🌟</div>
+        <div class="champ-name">Nathan Chen</div>
+        <div class="champ-country">SUA 🇺🇸</div>
+        <div class="champ-score">Campion Olimpic 2022</div>
+      </a>
+      <a class="champ-card reveal" href="#" onclick="openModal('💎','Katarina Witt','Legenda patinajului feminin din RDG, câștigătoare a două medalii olimpice de aur (1984 și 1988). Katarina Witt a transformat patinajul artistic într-o formă de artă prin grația și carisma sa unică.','Germania 🇩🇪'); return false;" style="transition-delay:.3s">
+        <div class="champ-medal medal-special">💎</div>
+        <div class="champ-name">Katarina Witt</div>
+        <div class="champ-country">Germania 🇩🇪</div>
+        <div class="champ-score">2× Campioană Olimpică</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ELEMENTS -->
+<section class="section elements-section" id="elemente">
+  <div class="container">
+    <div class="reveal">
+      <span class="sec-label">Tehnica</span>
+      <h2 class="sec-title">Elemente <em>tehnice</em> principale</h2>
+    </div>
+    <div class="elem-grid">
+      <a class="elem-card reveal" href="#" onclick="openModal('🌀','Piruetele','Piruetele sunt rotații pe loc executate pe un singur patinator. Există mai multe tipuri: pirueta combinată, Layback Spin, Sit Spin și Camel Spin. Viteza de rotație și centrul de greutate sunt esențiale pentru punctaj.','Rotație'); return false;">
+        <div class="elem-icon">🌀</div>
+        <div class="elem-info">
+          <div class="elem-title">Piruetele (Spins)</div>
+          <div class="elem-desc">Rotații rapide pe loc — de la pirueta simplă la Layback sau Biellmann, unde patinatoarea prinde lama patinului deasupra capului.</div>
+          <span class="elem-badge">Rotație</span>
+        </div>
+      </a>
+      <a class="elem-card reveal" href="#" onclick="openModal('🚀','Salturile (Jumps)','Există 6 salturi de bază: Axel, Lutz, Flip, Loop, Salchow și Toe Loop. Cel mai dificil este Axelul, singurul salt executat cu fața înainte la decolare. Cvadruplu-salturile (4 rotații) sunt apogeul tehnic actual.','Salt'); return false;" style="transition-delay:.1s">
+        <div class="elem-icon">🚀</div>
+        <div class="elem-info">
+          <div class="elem-title">Salturile (Jumps)</div>
+          <div class="elem-desc">6 salturi principale, clasificate după tehnica de decolare. Axelul este singurul executat față-înainte. Quad-ul (4 rotații) este maximul tehnic.</div>
+          <span class="elem-badge">Salt</span>
+        </div>
+      </a>
+      <a class="elem-card reveal" href="#" onclick="openModal('👣','Secvențele de Pași','Coregrafiate pe ritmul muzicii, secvențele de pași acoperă toată lungimea gheții și testează muzicalitatea, viteza și varietatea de muchii utilizate. Sunt notate pe nivele de dificultate B, C și D.','Pași'); return false;" style="transition-delay:.2s">
+        <div class="elem-icon">👣</div>
+        <div class="elem-info">
+          <div class="elem-title">Secvențele de Pași</div>
+          <div class="elem-desc">Coregrafii complexe care traversează întreaga gheață, testând muzicalitatea, varietatea de muchii și viteza de execuție.</div>
+          <span class="elem-badge">Coregrafie</span>
+        </div>
+      </a>
+      <a class="elem-card reveal" href="#" onclick="openModal('🦅','Spiralele & Lifturile','Spiralele sunt poziții susținute în alunecare: patinatoarea ridică un picior deasupra șoldului. La perechi, lifturile adaugă dimensiunea verticală — partenera ridicată la 1–2 metri înălțime în mișcare.','Echilibru'); return false;" style="transition-delay:.3s">
+        <div class="elem-icon">🦅</div>
+        <div class="elem-info">
+          <div class="elem-title">Spiralele & Lifturile</div>
+          <div class="elem-desc">Poziții de echilibru spectaculoase menținute în alunecare. La perechi, lifturile adaugă dimensiunea verticală — partenera ridicată în aer în viteză.</div>
+          <span class="elem-badge">Echilibru</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner reveal">
+    <div class="quiz-title">Testează-ți cunoștințele! ⛸️</div>
+    <p class="quiz-sub">Cât de bine cunoști patinajul artistic? Răspunde la 5 întrebări și află scorul tău!</p>
+    <div class="quiz-box">
+      <div class="quiz-question" id="qQuestion"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="quiz-btn quiz-btn-next" id="qNext" style="display:none">Următoarea întrebare →</button>
+    </div>
+    <div class="quiz-score" id="qScore"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="galerie">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:.5rem">
+      <span class="sec-label">Galerie</span>
+      <h2 class="sec-title">Momente <em>magice</em></h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <a class="gallery-item gi-1" href="#" onclick="openModal('⛸️','Saltul Axel','Axelul este regele salturilor. Executat cu fața înainte la decolare și spate la aterizare, are jumătate de rotație în plus față de celelalte salturi. A fost inventat de Axel Paulsen în 1882.','Salt Iconic'); return false;"><span>⛸️</span><div class="gallery-label">Axel</div></a>
+      <a class="gallery-item gi-2" href="#" onclick="openModal('❄️','Gheața Olimpică','Patinoarele olimpice au dimensiuni de 60×30 metri. Suprafața trebuie menținută la -5°C și este resurfacată între programe. Reflectivă și albă, este pânza pe care patinatorii pictează.','Olimpic'); return false;"><span>❄️</span><div class="gallery-label">Gheața</div></a>
+      <a class="gallery-item gi-3" href="#" onclick="openModal('👗','Costumele','Costumele de patinaj artistic sunt opere de artă. Cusute manual cu mii de cristale Swarovski, trebuie să fie ușoare și elastice. Un costum de competiție poate costa între 3.000 și 10.000 USD.','Modă'); return false;"><span>👗</span><div class="gallery-label">Costume</div></a>
+      <a class="gallery-item gi-4" href="#" onclick="openModal('🎵','Muzica în Patinaj','Până în 2014, patinajul artistic era permis doar cu muzică instrumentală. Acum sunt permise vocalele. Alegerea muzicii este esențială — trebuie să reflecte personalitatea patinatorului.','Muzică'); return false;"><span>🎵</span><div class="gallery-label">Muzica</div></a>
+      <a class="gallery-item gi-5" href="#" onclick="openModal('🏅','Olimpiadele','La Jocurile Olimpice, patinajul artistic a debutat în 1908 la Londra — primul sport de iarnă olimpic vreodată. Competiția include individual feminin, masculin, perechi și dans.','Olimpiadă'); return false;"><span>🏅</span><div class="gallery-label">Olimpiadă</div></a>
+      <a class="gallery-item gi-6" href="#" onclick="openModal('🌙','Programul Liber','Programul liber este cea mai lungă parte a competiției: 4 minute la feminin, 4 minute 30 secunde la masculin. Patinatorul execută toate elementele tehnice și coregrafice planificate.','Program'); return false;"><span>🌙</span><div class="gallery-label">Program Liber</div></a>
+      <a class="gallery-item gi-7" href="#" onclick="openModal('⭐','Sistemul de Notare','Din 2004, ISU folosește IJS (International Judging System). Fiecare element primește o Valoare de Bază la care se adaugă Grade of Execution de la -5 la +5. Componente de program evaluează artistismul.','Punctaj'); return false;"><span>⭐</span><div class="gallery-label">Punctaj</div></a>
+      <a class="gallery-item gi-8" href="#" onclick="openModal('💖','Flori pe Gheată','Tradiția aruncării florilor după un program reușit datează din era romantică a patinajului. Fanii aruncă jucării, scrisori și flori, transformând patinoarul într-o grădină multicoloră.','Tradiție'); return false;"><span>💖</span><div class="gallery-label">Tradiții</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ Patinaj Artistic</div>
+  <ul class="footer-links">
+    <li><a href="#discipline">Discipline</a></li>
+    <li><a href="#campioni">Campioni</a></li>
+    <li><a href="#elemente">Elemente</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+  </ul>
+  <p class="footer-copy">Pagină realizată de elev · Tema: Patinaj Artistic ⛸️</p>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-5}px,${my-5}px)`;});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;requestAnimationFrame(a);})();
+
+// Snowflakes
+const fl=document.getElementById('flakes');
+for(let i=0;i<30;i++){const f=document.createElement('div');f.className='flake';f.style.cssText=`left:${Math.random()*100}%;width:${Math.random()*5+3}px;height:${Math.random()*5+3}px;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*12}s;`;fl.appendChild(f);}
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Modal
+const mo=document.getElementById('modal');
+document.getElementById('modalClose').addEventListener('click',()=>mo.classList.remove('open'));
+mo.addEventListener('click',e=>{if(e.target===mo)mo.classList.remove('open');});
+function openModal(icon,title,text,tag){
+  document.getElementById('modalIcon').textContent=icon;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=text;
+  document.getElementById('modalTag').textContent=tag;
+  mo.classList.add('open');
+}
+
+// Quiz
+const qs=[
+  {q:'Câte rotații are un cvadruplu-salt?',opts:['2 rotații','3 rotații','4 rotații','5 rotații'],ans:2,exp:'Quad înseamnă 4 rotații complete în aer!'},
+  {q:'Care salt decolează cu fața înainte?',opts:['Lutz','Flip','Salchow','Axel'],ans:3,exp:'Axelul decolează față-înainte — de aceea are jumătate de rotație în plus!'},
+  {q:'În ce an a debutat patinajul la Olimpiadă?',opts:['1896','1908','1924','1932'],ans:1,exp:'1908 la Londra — primul sport de iarnă olimpic!'},
+  {q:'Câți patinatori are o echipă de sincron?',opts:['4–6','8–10','12–14','16–20'],ans:3,exp:'O echipă de sincron numără 16–20 patinatori!'},
+  {q:'Ce sistem de notare folosește ISU din 2004?',opts:['6.0 System','IJS / COP','GPS','TRS'],ans:1,exp:'IJS a înlocuit sistemul 6.0 după scandalul olimpic din 2002!'},
+];
+let qi=0,sc=0,done=false;
+function loadQ(){
+  done=false;
+  const q=qs[qi];
+  document.getElementById('qQuestion').textContent=`${qi+1}/5 — ${q.q}`;
+  document.getElementById('qFeedback').textContent='';
+  document.getElementById('qNext').style.display='none';
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-opt';b.textContent=o;
+    b.onclick=()=>{
+      if(done)return;done=true;
+      opts.querySelectorAll('.quiz-opt').forEach(x=>x.style.pointerEvents='none');
+      if(i===q.ans){b.classList.add('correct');sc++;document.getElementById('qFeedback').textContent='✓ Corect! '+q.exp;}
+      else{b.classList.add('wrong');opts.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');document.getElementById('qFeedback').textContent='✗ Greșit! '+q.exp;}
+      document.getElementById('qNext').style.display=qi<qs.length-1?'block':'none';
+      if(qi===qs.length-1)setTimeout(()=>{document.getElementById('qScore').textContent=`Scor: ${sc}/5 — ${sc>=4?'Expert în patinaj! 🏆':sc>=2?'Bine, mai ai de învățat! ⛸️':'Continuă să explorezi! ❄️'}`;},400);
+    };
+    opts.appendChild(b);
+  });
+  document.getElementById('qScore').textContent='';
+}
+document.getElementById('qNext').addEventListener('click',()=>{qi++;if(qi<qs.length)loadQ();});
+loadQ();
+</script>
+</body>
+</html>
